@@ -1,504 +1,588 @@
 <!doctype html>
 <html lang="en">
-
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Luqman Mustafa — Portfolio</title>
-  <meta name="description"
-    content="Portfolio of Luqman Mustafa — Java, Python, TypeScript, and web developer.">
-
-  <!-- Google Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #0f1724;
-      --card: #0b1220;
-      --muted: #98a0b3;
-      --accent: #7c3aed;
-      --glass: rgba(255, 255, 255, 0.04);
-      --radius: 14px;
-      color-scheme: dark;
-    }
-
-    * {
-      box-sizing: border-box
-    }
-
-    html,
-    body {
-      height: 100%;
-      margin: 0;
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial;
-      color: #e6eef8;
-      background: linear-gradient(180deg, #061028 0%, #071025 50%, #041018 100%);
-      -webkit-font-smoothing: antialiased
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: 36px auto;
-      padding: 0 20px
-    }
-
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px
-    }
-
-    .brand {
-      display: flex;
-      gap: 12px;
-      align-items: center
-    }
-
-    .logo {
-      width: 56px;
-      height: 56px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), #3b82f6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-weight: 700;
-      font-size: 20px;
-      box-shadow: 0 6px 20px rgba(15, 20, 40, 0.6)
-    }
-
-    nav {
-      display: flex;
-      gap: 12px;
-      align-items: center
-    }
-
-    nav a {
-      padding: 8px 12px;
-      border-radius: 10px;
-      color: var(--muted);
-      font-weight: 600
-    }
-
-    nav a:hover {
-      background: var(--glass);
-      color: #fff
-    }
-
-    .cta {
-      background: linear-gradient(90deg, var(--accent), #06b6d4);
-      padding: 8px 14px;
-      border-radius: 12px;
-      color: #fff;
-      font-weight: 700
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1fr 360px;
-      gap: 28px;
-      margin-top: 28px;
-      align-items: center
-    }
-
-    .hero-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
-      padding: 28px;
-      border-radius: var(--radius);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02), 0 10px 30px rgba(2, 6, 23, 0.6)
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 34px;
-      line-height: 1.02
-    }
-
-    p.lead {
-      color: var(--muted);
-      margin-top: 12px
-    }
-
-    .actions {
-      display: flex;
-      gap: 12px;
-      margin-top: 18px
-    }
-
-    .btn {
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-weight: 700
-    }
-
-    .btn-outline {
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      background: transparent;
-      color: #fff
-    }
-
-    .profile {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
-      padding: 18px;
-      border-radius: 16px
-    }
-
-    .avatar {
-      width: 100%;
-      border-radius: 12px;
-      display: block;
-      overflow: hidden
-    }
-
-    .avatar svg {
-      width: 100%;
-      height: auto;
-      display: block
-    }
-
-    section {
-      margin-top: 32px
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 18px
-    }
-
-    .card {
-      background: var(--card);
-      padding: 18px;
-      border-radius: 12px;
-      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.6)
-    }
-
-    .project-img {
-      height: 160px;
-      border-radius: 8px;
-      overflow: hidden;
-      background: linear-gradient(135deg, #0f1724 0%, #071f3a 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted)
-    }
-
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px
-    }
-
-    .skill {
-      background: var(--glass);
-      padding: 8px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-      color: var(--muted)
-    }
-
-    footer {
-      margin: 48px 0 120px;
-      color: var(--muted);
-      text-align: center
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 320px;
-      gap: 18px
-    }
-
-    label {
-      display: block;
-      margin-bottom: 6px;
-      font-weight: 600
-    }
-
-    input,
-    textarea,
-    select {
-      width: 100%;
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.03);
-      background: #061428;
-      color: #e6eef8
-    }
-
-    @media (max-width:900px) {
-      .hero {
-        grid-template-columns: 1fr;
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Luqman Mustafa, full-stack developer in Nairobi</title>
+    <meta
+      name="description"
+      content="Luqman Mustafa builds school, hospital and business systems with Laravel, Java and React."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #080b18;
+        --card: #11162a;
+        --text: #eef1fb;
+        --muted: #a3abc6;
+        --a: #8b5cf6;
+        --b: #22d3ee;
+        --line: #ffffff17;
+        color-scheme: dark;
       }
-
-      .contact-grid {
-        grid-template-columns: 1fr
+      * {
+        box-sizing: border-box;
       }
-
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          16px/1.7 Sora,
+          system-ui,
+          sans-serif;
+        overflow-x: hidden;
+      }
+      body:before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 900px;
+        z-index: -1;
+        background: radial-gradient(circle at 85% 12%, #8b5cf655, transparent 42%),
+          radial-gradient(circle at 5% 45%, #22d3ee26, transparent 40%);
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .wrap {
+        max-width: 1100px;
+        margin: auto;
+        padding: 0 22px;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: #080b18cc;
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+      }
+      header .wrap {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 68px;
+        gap: 12px;
+      }
       nav {
-        display: none
+        display: flex;
+        gap: 22px;
+        font-size: 14px;
+        color: var(--muted);
       }
-    }
-
-    .muted {
-      color: var(--muted)
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.02);
-      font-weight: 700
-    }
-  </style>
-</head>
-
-<body>
-  <div class="container">
+      nav a:hover {
+        color: var(--text);
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 40px;
+        align-items: center;
+        min-height: 82vh;
+        padding-top: 30px;
+        padding-bottom: 40px;
+      }
+      h1 {
+        font-size: clamp(36px, 6vw, 68px);
+        line-height: 1.08;
+        letter-spacing: -0.04em;
+        margin: 0 0 22px;
+        font-weight: 800;
+      }
+      .grad {
+        background: linear-gradient(100deg, var(--a), var(--b));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      h2 {
+        font-size: clamp(28px, 4vw, 40px);
+        letter-spacing: -0.03em;
+        margin: 0 0 26px;
+        line-height: 1.2;
+      }
+      h3 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        line-height: 1.4;
+      }
+      p {
+        color: var(--muted);
+        margin: 0 0 14px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 12px 22px;
+        border-radius: 99px;
+        border: 1px solid var(--line);
+        font:
+          600 14px Sora,
+          system-ui,
+          sans-serif;
+        color: var(--text);
+        background: none;
+        cursor: pointer;
+        margin: 6px 8px 0 0;
+      }
+      .main {
+        background: linear-gradient(100deg, #7c3aed, #0e7490);
+        border: 0;
+      }
+      .btn:hover {
+        border-color: var(--b);
+      }
+      .photo {
+        width: min(300px, 80%);
+        aspect-ratio: 1;
+        margin: auto;
+        border-radius: 50%;
+        padding: 5px;
+        background: conic-gradient(var(--a), var(--b), var(--a));
+        box-shadow: 0 0 90px #8b5cf655;
+      }
+      .photo div {
+        height: 100%;
+        border-radius: 50%;
+        background: var(--card);
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        font-size: 64px;
+        font-weight: 800;
+        position: relative;
+      }
+      .photo img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      section {
+        padding-top: 80px;
+      }
+      .card {
+        background: linear-gradient(160deg, #171d36, var(--card));
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 26px;
+      }
+      .big {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 28px;
+        margin-bottom: 18px;
+        border-color: #8b5cf666;
+      }
+      .flow {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        align-self: center;
+      }
+      .flow li {
+        padding: 10px 16px;
+        border-left: 2px solid var(--a);
+        background: #ffffff08;
+        margin: 6px 0;
+        font-size: 14px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 18px;
+      }
+      .tags {
+        font-size: 13px;
+        color: var(--b);
+        margin: 0;
+      }
+      .link {
+        color: var(--text);
+        border-bottom: 2px solid var(--a);
+        font-size: 14px;
+        display: inline-block;
+        margin-top: 12px;
+      }
+      details {
+        margin-top: 14px;
+        font-size: 14px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--b);
+      }
+      li {
+        margin-bottom: 6px;
+      }
+      details ul {
+        padding-left: 20px;
+        color: var(--muted);
+      }
+      .big {
+        align-items: start;
+      }
+      .time {
+        border-left: 2px solid var(--line);
+        padding-left: 24px;
+      }
+      .time > div {
+        margin-bottom: 24px;
+      }
+      .skills span {
+        display: inline-block;
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        padding: 8px 16px;
+        margin: 0 8px 10px 0;
+        font-size: 14px;
+      }
+      .contact {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+      input,
+      textarea {
+        width: 100%;
+        margin-bottom: 12px;
+        padding: 13px 15px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: #080b18;
+        color: var(--text);
+        font:
+          14px Sora,
+          system-ui,
+          sans-serif;
+      }
+      footer {
+        text-align: center;
+        color: var(--muted);
+        padding: 60px 20px 30px;
+        font-size: 13px;
+      }
+      :focus-visible {
+        outline: 2px solid var(--b);
+        outline-offset: 3px;
+      }
+      @media (max-width: 800px) {
+        .hero,
+        .big,
+        .contact {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          min-height: 0;
+        }
+        .photo {
+          order: -1;
+          width: 190px;
+        }
+        nav {
+          gap: 12px;
+          font-size: 12px;
+        }
+        .brand {
+          display: none;
+        }
+        nav {
+          margin: auto;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
     <header>
-      <div class="brand">
-        <div class="logo">LM</div>
+      <div class="wrap">
+        <a class="brand" href="#top"><b>Luqman Mustafa</b></a>
+        <nav>
+          <a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a
+          ><a href="#skills">Skills</a><a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap" id="top">
+      <div class="hero">
         <div>
-          <div style="font-weight:800">Luqman Mustafa</div>
-          <div class="muted" style="font-size:13px">Java · Python · Web · TypeScript</div>
+          <h1>I build the systems <span class="grad">schools and hospitals</span> run on.</h1>
+          <p>
+            I’m Luqman, a full-stack developer in Nairobi working with Laravel, Java and React. My
+            school management system is live with real school clients.
+          </p>
+          <a class="btn main" href="#work">See my work</a>
+          <a class="btn" href="documents/MustafaLuqmanCV.pdf" download>Download CV</a>
+          <p class="tags" style="margin-top: 20px">Open to full-time and freelance work</p>
+        </div>
+        <div class="photo">
+          <div>LM<img src="images/profile.jpg" alt="Luqman Mustafa" onerror="this.remove()" /></div>
         </div>
       </div>
 
-      <nav>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-        <a class="cta" href="#contact">Hire me</a>
-      </nav>
-    </header>
-
-    <main>
-      <section class="hero">
-        <div class="hero-card">
-          <h1>Hi — I'm <span
-              style="background:linear-gradient(90deg,var(--accent),#06b6d4);-webkit-background-clip:text;background-clip:text;color:transparent;">Luqman</span>.<br>
-            I build web apps, REST APIs, and small tools that make people productive.</h1>
-          <p class="lead">I’m a developer focused on Java and Python backend, full‑stack web development, and currently branching into TypeScript. I enjoy building clean, maintainable systems and continuously learning new technologies.</p>
-
-          <div class="actions">
-            <a class="btn cta" href="#contact">Work with me</a>
-            <a class="btn btn-outline" href="#projects">See projects</a>
-          </div>
-
-          <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
-            <div class="tag">Open to work</div>
-            <div class="tag">Available for Freelance</div>
-          </div>
-        </div>
-
-        <aside class="profile">
-          <div style="width:120px; height:120px; border-radius:50%; padding:4px; background: linear-gradient(135deg,#7c3aed,#06b6d4); display:inline-block;">
-            <div style="width:100%; height:100%; border-radius:50%; overflow:hidden; background:#0b1220;">
-              <img src="images/profile.jpg" alt="Luqman Mustafa" style="width:100%; height:100%; object-fit:cover; display:block;">
-            </div>
-          </div>
-
-          <h3>About me</h3>
-          <div class="meta">Java & Python Developer • Web Developer</div>
-
-          <div style="margin-top:12px">
-            <div style="font-weight:700">Contact</div>
-            <div class="muted" style="font-size:14px">luqmanymustafa@gmail.com<br>+254 79 440 9712</div>
-          </div>
-
-          <div style="margin-top:12px;display:flex;gap:8px">
-            <a class="btn-outline" href="documents/LuqmanMustafaCV.pdf" download="LuqmanMustafaCV.pdf">Download CV</a>
-            <a class="btn-outline" href="#contact">Contact</a>
-          </div>
-        </aside>
-      </section>
-
       <section id="about">
-        <div class="card">
-          <h2>About</h2>
-          <p class="muted">
-            I build reliable web applications using Java (Servlets, JSP), Python, and modern frontends with React and TypeScript. 
-            I focus on readable code, good documentation, and shipping features quickly. 
-            I’m currently looking for backend or full‑stack roles and freelance gigs.
-          </p>
+        <h2>About me</h2>
+        <p>
+          I like software where correctness matters: a parent’s fee balance has to be right, and a
+          patient’s record should only be seen by the right staff. I’m comfortable taking a feature
+          from database design through backend logic and REST APIs to a responsive interface.
+        </p>
+      </section>
+
+      <section id="services">
+        <h2>What I can build for you</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>School systems</h3>
+            <p>
+              Portals, fee collection with M-Pesa, report cards, payroll and messages to parents.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Clinic and hospital systems</h3>
+            <p>Registration, appointments, records, pharmacy and billing, with access by role.</p>
+          </article>
+          <article class="card">
+            <h3>Business tools</h3>
+            <p>Stock and sales, client and lead tracking, property and rent management.</p>
+          </article>
+          <article class="card">
+            <h3>APIs and integrations</h3>
+            <p>REST APIs, M-Pesa Daraja payments and PDF reporting.</p>
+          </article>
         </div>
       </section>
 
-      <section id="projects">
-        <h2 style="margin-top:8px">Selected projects</h2>
-        <div class="grid-3">
+      <section id="work">
+        <h2>Selected work</h2>
+        <article class="card big">
+          <div>
+            <h3>School Management System</h3>
+            <p>
+              In production. Portals for admins, teachers, students and parents, with per-user
+              rights, M-Pesa fee payments, CBC assessment, timetables, payroll, inventory and bulk
+              SMS.
+            </p>
+            <p class="tags">Laravel, MySQL, Blade, Bootstrap, M-Pesa</p>
+            <a
+              class="link"
+              href="https://github.com/luqmanthejeenyuhs/SCHOOLMANAGEMENT"
+              target="_blank"
+              rel="noopener"
+              >View code on GitHub</a
+            >
+            <details>
+              <summary>All the modules</summary>
+              <ul>
+                <li>Classes, sections, subjects and timetabling</li>
+                <li>Exams, report cards and CBC assessment tracking</li>
+                <li>M-Pesa STK push, plus a ledger reconciling bank and M-Pesa C2B payments</li>
+                <li>Staff payroll, payslips and biometric-style attendance</li>
+                <li>Inventory issuing and barcode-tracked textbook lending</li>
+                <li>Parent portal, bulk SMS and password-reset tools</li>
+              </ul>
+            </details>
+          </div>
+          <ul class="flow">
+            <li>Fees: M-Pesa STK push and reconciliation</li>
+            <li>Academics: exams and report cards</li>
+            <li>Operations: payroll and attendance</li>
+            <li>Families: fee balances and messages</li>
+          </ul>
+        </article>
+        <article class="card big">
+          <div>
+            <h3>Hospital Management System</h3>
+            <p>
+              Follows a patient from registration to billing, with access scoped for admin, doctor,
+              nurse and reception staff. I also built a Java version with PDF invoices,
+              prescriptions and medical summaries.
+            </p>
+            <p class="tags">Laravel, PHP, MySQL / Java, JSP, JasperReports</p>
+            <a
+              class="link"
+              href="https://bitbucket.org/vijana_wa_computer/hms/src"
+              target="_blank"
+              rel="noopener"
+              >View code on Bitbucket</a
+            >
+            <details>
+              <summary>More about both versions</summary>
+              <ul>
+                <li>Laravel: patient registration, appointments and clinical record-keeping</li>
+                <li>Laravel: billing, invoicing, pharmacy and department modules</li>
+                <li>Java: doctor, nurse and staff management</li>
+                <li>Java: JasperReports medical summaries, invoices and prescriptions</li>
+              </ul>
+            </details>
+          </div>
+          <ul class="flow">
+            <li>Patient registration</li>
+            <li>Appointment scheduling</li>
+            <li>Clinical records</li>
+            <li>Pharmacy and billing</li>
+          </ul>
+        </article>
+        <article class="card big">
+          <div>
+            <h3><span class="grad">FURAI</span>, in development</h3>
+            <p>
+              A mobile-first platform to discover and book real experiences, starting in Kenya and
+              designed to grow across East Africa.
+            </p>
+            <p class="tags">Flutter, Laravel REST API, MySQL, M-Pesa</p>
+            <details>
+              <summary>The plan</summary>
+              <ul>
+                <li>First milestone: publish an event, sell a ticket, check the guest in</li>
+                <li>One app for customers and organisers</li>
+                <li>A location model built for more than one country</li>
+                <li>
+                  Later: stays, experiences, shops and video discovery linked to real listings
+                </li>
+              </ul>
+            </details>
+          </div>
+          <ul class="flow">
+            <li>Discover an event</li>
+            <li>Pay with M-Pesa</li>
+            <li>Receive a QR ticket</li>
+            <li>Check in at the door</li>
+          </ul>
+        </article>
+        <div class="grid">
           <article class="card">
-            <div class="project-img">
-              <div style="text-align:center">
-                <strong>Gas Station System</strong>
-                <div class="muted" style="margin-top:8px">Inventory & Sales system for multi-shop business (Java, MySQL)</div>
-              </div>
-            </div>
-            <h3>Gas — Retail Management</h3>
-            <p class="muted">A web application to manage multiple shops, sales records, stock and simple invoicing. Features: user roles, reports, PDF export.</p>
-            <div style="margin-top:10px">
-              <a class="btn-outline" href="https://github.com/luqmanscult/gas">View code</a>
-            </div>
+            <h3>Gas Management</h3>
+            <p>Multi-branch stock, sales, invoicing, low-stock alerts and analytics.</p>
+            <p class="tags">Java, MySQL, JasperReports</p>
+            <a class="link" href="https://github.com/luqmanscult/gas">View code</a>
           </article>
-
           <article class="card">
-            <div class="project-img">
-              <div style="text-align:center">
-                <strong>Resume Web App</strong>
-                <div class="muted" style="margin-top:8px">Single page resume generator (HTML/CSS/JS)</div>
-              </div>
-            </div>
-            <h3>Resume Builder</h3>
-            <p class="muted">A small SPA that lets users create, preview and download resume PDFs. Built with vanilla JS.</p>
-            <div style="margin-top:10px">
-              <a class="btn-outline" href="https://github.com/luqmanscult/onlinebanking">Live demo</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="project-img">
-              <div style="text-align:center">
-                <strong>Online Banking App</strong>
-                <div class="muted" style="margin-top:8px">Java Web App with account management & transactions (Servlets, JSP, MySQL)</div>
-              </div>
-            </div>
             <h3>Online Banking</h3>
-            <p class="muted">A fully functional banking web app featuring user registration, login, dashboard, fund transfers, and transaction history.</p>
-            <div style="margin-top:10px">
-              <a class="btn-outline" href="https://github.com/luqmanscult/onlinebanking">View code</a>
-            </div>
+            <p>Accounts, deposits, withdrawals, transfers and PDF statements.</p>
+            <p class="tags">Java, Servlets, JSP, MySQL</p>
+            <a class="link" href="https://github.com/luqmanscult/onlinebanking">View code</a>
           </article>
-
           <article class="card">
-            <div class="project-img">
-              <div style="text-align:center">
-                <strong>Python Task Manager</strong>
-                <div class="muted" style="margin-top:8px">Backend system for managing tasks (Python, Flask, SQLite)</div>
-              </div>
-            </div>
-            <h3>Task Manager</h3>
-            <p class="muted">A Python Flask application to create, update, and track tasks. Features REST API endpoints for CRUD operations.</p>
-            <div style="margin-top:10px">
-              <a class="btn-outline" href="#">View code</a>
-            </div>
+            <h3>Task API and Resume Builder</h3>
+            <p>A REST API for managing tasks, and a single-page resume generator.</p>
+            <p class="tags">FastAPI, SQLite, JavaScript</p>
           </article>
+        </div>
+      </section>
 
-          <article class="card">
-            <div class="project-img">
-              <div style="text-align:center">
-                <strong>React Portfolio SPA</strong>
-                <div class="muted" style="margin-top:8px">Single page React app for portfolio showcase</div>
-              </div>
-            </div>
-            <h3>Portfolio SPA</h3>
-            <p class="muted">A responsive React single-page application to showcase projects and skills. Built with React, CSS modules, and modern frontend practices.</p>
-            <div style="margin-top:10px">
-              <a class="btn-outline" href="#">View code</a>
-            </div>
-          </article>
+      <section id="experience">
+        <h2>Experience</h2>
+        <div class="time">
+          <div>
+            <h3>Smartbrains Kenya</h3>
+            <p>
+              Software developer, IT consultant and tutor, January 2026 to present. Building
+              learning management software, supporting clients and teaching practical IT.
+            </p>
+          </div>
+          <div>
+            <h3>STEM Robo</h3>
+            <p>
+              Web developer, April to December 2025. Developed and implemented a learning management
+              system for schools taking up coding and robotics, working from backend to front end.
+            </p>
+          </div>
+          <div>
+            <h3>Zurion Technologies</h3>
+            <p>
+              Junior developer, January 2024 to March 2025. ZuriWebs CRM: client onboarding, lead
+              tracking, task workflows and API integrations. ZuriLease: tenants, invoicing, rent
+              tracking and landlord reports. Attaché in September 2023.
+            </p>
+          </div>
+          <div>
+            <h3>Technical University of Mombasa</h3>
+            <p>Diploma in Computer Science, 2021 to 2024.</p>
+          </div>
         </div>
       </section>
 
       <section id="skills">
-        <h2 style="margin-top:18px">Skills</h2>
-        <div class="card">
-          <div class="skills">
-            <div class="skill">Java</div>
-            <div class="skill">Python</div>
-            <div class="skill">Servlets & JSP</div>
-            <div class="skill">React</div>
-            <div class="skill">TypeScript</div>
-            <div class="skill">MySQL</div>
-            <div class="skill">HTML & CSS</div>
-            <div class="skill">JavaScript</div>
-            <div class="skill">Git</div>
-            <div class="skill">REST APIs</div>
-            <div class="skill">Responsive Design</div>
-          </div>
+        <h2>Skills</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Backend</h3>
+            <p>Laravel, PHP, Java, JSP and Servlets, FastAPI, REST APIs</p>
+          </article>
+          <article class="card">
+            <h3>Front end</h3>
+            <p>React, TypeScript, JavaScript, Blade, Bootstrap, responsive CSS</p>
+          </article>
+          <article class="card">
+            <h3>Data</h3>
+            <p>MySQL schema design, queries, triggers, stored procedures</p>
+          </article>
+          <article class="card">
+            <h3>Tools and integrations</h3>
+            <p>M-Pesa Daraja, JasperReports, Python, Git and GitHub, debugging and testing</p>
+          </article>
         </div>
       </section>
 
       <section id="contact">
-        <h2 style="margin-top:18px">Contact</h2>
-        <div class="contact-grid">
-          <form class="card" onsubmit="submitContact(event)">
-            <label for="name">Full name</label>
-            <input id="name" name="name" required placeholder="Your name">
-
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" required placeholder="you@domain.com">
-
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="6" required placeholder="Tell me about the project..."></textarea>
-
-            <div style="margin-top:12px;display:flex;gap:8px">
-              <button class="cta btn" type="submit">Send message</button>
-              <a class="btn-outline" href="mailto:luqmanymustafa@gmail.com">Email me</a>
-            </div>
+        <h2>Let’s build something</h2>
+        <div class="card contact">
+          <div>
+            <p>Tell me what you need. You can also reach me directly.</p>
+            <p>
+              <a href="mailto:luqmanymustafa@gmail.com">luqmanymustafa@gmail.com</a><br /><a
+                href="tel:+254794409712"
+                >+254 794 409 712</a
+              ><br />Nairobi, Kenya
+            </p>
+            <a class="btn" href="https://github.com/luqmanthejeenyuhs">GitHub</a
+            ><a class="btn" href="https://linkedin.com/in/luqmaan-mustafa-357724247">LinkedIn</a>
+          </div>
+          <form id="form">
+            <input id="name" required placeholder="Your name" aria-label="Your name" />
+            <input
+              id="email"
+              type="email"
+              required
+              placeholder="Your email"
+              aria-label="Your email"
+            />
+            <textarea
+              id="message"
+              rows="5"
+              required
+              placeholder="About your project"
+              aria-label="Message"
+            ></textarea>
+            <button class="btn main">Open in my email app</button>
           </form>
-
-          <aside class="card">
-            <h3>Availability</h3>
-            <p class="muted">Open for freelance and full‑time roles. Typical response time: 24–48 hours.</p>
-
-            <div style="margin-top:10px">
-              <a class="btn-outline" href="#">GitHub</a>
-              <a class="btn-outline" href="#" style="margin-left:8px">LinkedIn</a>
-            </div>
-          </aside>
         </div>
       </section>
-
-      <footer>
-        <div class="muted">Made with ❤️ — © <span id="year"></span> Luqman Mustafa</div>
-      </footer>
     </main>
-  </div>
-
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    function submitContact(e) {
-      e.preventDefault();
-      const name = document.getElementById('name').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const message = document.getElementById('message').value.trim();
-      if (!name || !email || !message) { alert('Please complete the form.'); return }
-      const subject = encodeURIComponent('Portfolio contact from ' + name);
-      const body = encodeURIComponent(message + '\n\n— ' + name + '\n' + email);
-      window.location.href = `mailto:luqmanymustafa@gmail.com?subject=${subject}&body=${body}`;
-    }
-
-    function downloadResume() {
-      const text = `Luqman Mustafa\nJava & Web Developer\nEmail: luqmanymustafa@gmail.com\nPhone: +254794409712\n`;
-      const blob = new Blob([text], { type: 'text/plain' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = 'Luqman_Mustafa_CV.txt';
-      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-    }
-
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-      a.addEventListener('click', e => {
-        const href = a.getAttribute('href');
-        if (href.length > 1) {
-          e.preventDefault();
-          document.querySelector(href).scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      })
-    })
-  </script>
-</body>
-
+    <footer>© <span id="year"></span> Luqman Mustafa, Nairobi</footer>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      $("year").textContent = new Date().getFullYear();
+      $("form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const body = `${$("message").value}\n\n${$("name").value}\n${$("email").value}`;
+        location.href = `mailto:luqmanymustafa@gmail.com?subject=${encodeURIComponent("Portfolio enquiry from " + $("name").value)}&body=${encodeURIComponent(body)}`;
+      });
+    </script>
+  </body>
 </html>
